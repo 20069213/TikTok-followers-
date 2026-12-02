@@ -1,344 +1,395 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختراق فون كامل</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
-  
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  body {
-    font-family: 'Cairo', sans-serif;
-    background: #0a0a0a;
-    color: #e0e0e0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow-x: hidden;
-    position: relative;
-  }
-  
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: 
-      radial-gradient(ellipse at 20% 30%, rgba(0, 255, 100, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 70%, rgba(0, 180, 255, 0.06) 0%, transparent 50%),
-      linear-gradient(180deg, #0a0a0a 0%, #111 100%);
-    z-index: -1;
-  }
-  
-  .container {
-    width: 100%;
-    max-width: 480px;
-    padding: 24px;
-    text-align: center;
-  }
-  
-  .logo {
-    font-size: 14px;
-    letter-spacing: 4px;
-    color: #00ff64;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    opacity: 0.7;
-  }
-  
-  h1 {
-    font-size: 28px;
-    font-weight: 900;
-    margin-bottom: 12px;
-    background: linear-gradient(90deg, #00ff64, #00b4ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  .subtitle {
-    font-size: 15px;
-    color: #888;
-    margin-bottom: 40px;
-    line-height: 1.6;
-  }
-  
-  .card {
-    background: rgba(20, 20, 20, 0.9);
-    border: 1px solid #222;
-    border-radius: 16px;
-    padding: 32px 24px;
-    box-shadow: 0 0 40px rgba(0, 255, 100, 0.05);
-  }
-  
-  .status {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 28px;
-    font-size: 13px;
-    color: #00ff64;
-  }
-  
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    background: #00ff64;
-    border-radius: 50%;
-    animation: pulse 1.5s infinite;
-  }
-  
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.8); }
-  }
-  
-  .payload-btn {
-    width: 100%;
-    padding: 18px 24px;
-    background: linear-gradient(135deg, #00ff64 0%, #00cc50 100%);
-    border: none;
-    border-radius: 12px;
-    color: #000;
-    font-family: 'Cairo', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 255, 100, 0.3);
-  }
-  
-  .payload-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(0, 255, 100, 0.45);
-  }
-  
-  .payload-btn:active {
-    transform: translateY(0);
-  }
-  
-  .payload-btn.loading {
-    pointer-events: none;
-    background: #1a1a1a;
-    color: #00ff64;
-    border: 1px solid #00ff64;
-  }
-  
-  .progress-wrap {
-    margin-top: 24px;
-    display: none;
-  }
-  
-  .progress-wrap.active {
-    display: block;
-  }
-  
-  .progress-bar {
-    height: 6px;
-    background: #1a1a1a;
-    border-radius: 3px;
-    overflow: hidden;
-    margin-bottom: 12px;
-  }
-  
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #00ff64, #00b4ff);
-    border-radius: 3px;
-    transition: width 0.3s ease;
-  }
-  
-  .progress-text {
-    font-size: 13px;
-    color: #666;
-  }
-  
-  .link-box {
-    margin-top: 24px;
-    display: none;
-    background: #111;
-    border: 1px solid #00ff64;
-    border-radius: 10px;
-    padding: 16px;
-    word-break: break-all;
-  }
-  
-  .link-box.active {
-    display: block;
-    animation: fadeIn 0.4s ease;
-  }
-  
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  
-  .link-label {
-    font-size: 12px;
-    color: #00ff64;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  
-  .payload-link {
-    color: #00b4ff;
-    font-size: 14px;
-    text-decoration: none;
-    display: block;
-    margin-bottom: 12px;
-  }
-  
-  .payload-link:hover {
-    text-decoration: underline;
-  }
-  
-  .copy-btn {
-    width: 100%;
-    padding: 10px;
-    background: transparent;
-    border: 1px solid #333;
-    border-radius: 8px;
-    color: #aaa;
-    font-family: 'Cairo', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  
-  .copy-btn:hover {
-    border-color: #00ff64;
-    color: #00ff64;
-  }
-  
-  .footer {
-    margin-top: 40px;
-    font-size: 11px;
-    color: #333;
-  }
-  
-  .warn {
-    margin-top: 20px;
-    font-size: 12px;
-    color: #555;
-    line-height: 1.5;
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحويل فيديو إلى GIF احترافي</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 16px;
+        }
+
+        h1 {
+            color: #25d366;
+            font-size: 1.9rem;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 28px;
+            width: 100%;
+            max-width: 560px;
+            border: 1px solid #334155;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .upload-zone {
+            border: 2px dashed #475569;
+            border-radius: 14px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+            background: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .upload-zone:hover {
+            border-color: #25d366;
+            background: rgba(37, 211, 102, 0.06);
+        }
+
+        .upload-zone .icon {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        #videoInput {
+            display: none;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            background: #000;
+        }
+
+        .controls {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        input[type="color"] {
+            width: 100%;
+            height: 42px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-green {
+            background: #25d366;
+            color: #0f172a;
+        }
+
+        .btn-green:hover {
+            background: #1fba57;
+        }
+
+        .btn-gray {
+            background: #334155;
+            color: #e2e8f0;
+        }
+
+        .btn-gray:hover {
+            background: #475569;
+        }
+
+        .status {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #94a3b8;
+            min-height: 24px;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .result img {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #334155;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: #25d366;
+            color: #0f172a;
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <div class="logo">REMOTE ACCESS</div>
-    <h1>اختراق فون بالكامل</h1>
-    <p class="subtitle">اضغط الزر عشان يولد لينك البايلود الكامل<br>يعمل على أندرويد و iOS</p>
-    
+    <h1>تحويل فيديو إلى GIF</h1>
+    <p class="subtitle">قص • أضف نص • حمل جاهز</p>
+
     <div class="card">
-      <div class="status">
-        <div class="status-dot"></div>
-        <span>السيرفر جاهز</span>
-      </div>
-      
-      <button class="payload-btn" id="generateBtn" onclick="generatePayload()">
-        توليد لينك الاختراق
-      </button>
-      
-      <div class="progress-wrap" id="progressWrap">
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill"></div>
+        <div class="upload-zone" id="uploadZone">
+            <div class="icon">🎥</div>
+            <h3>ارفع الفيديو</h3>
+            <p>اضغط لاختيار فيديو</p>
+            <input type="file" id="videoInput" accept="video/*">
         </div>
-        <div class="progress-text" id="progressText">جاري تجهيز البايلود...</div>
-      </div>
-      
-      <div class="link-box" id="linkBox">
-        <div class="link-label">لينك البايلود جاهز</div>
-        <a href="#" class="payload-link" id="payloadLink" target="_blank"></a>
-        <button class="copy-btn" onclick="copyLink()">نسخ اللينك</button>
-      </div>
+
+        <video id="videoPreview" controls></video>
+
+        <div class="controls" id="controls">
+            <div class="row">
+                <div class="control-group">
+                    <label>وقت البداية (ثانية)</label>
+                    <input type="number" id="startTime" value="0" min="0" step="0.1">
+                </div>
+                <div class="control-group">
+                    <label>المدة (ثانية)</label>
+                    <input type="number" id="duration" value="3" min="0.5" max="15" step="0.5">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>عدد الإطارات</label>
+                <input type="number" id="frameCount" value="12" min="5" max="40">
+            </div>
+
+            <div class="control-group">
+                <label>سرعة الـ GIF (مللي ثانية)</label>
+                <input type="number" id="delay" value="120" min="40" max="400" step="10">
+            </div>
+
+            <div class="control-group">
+                <label>النص على الـ GIF (اختياري)</label>
+                <input type="text" id="gifText" placeholder="اكتب نص هنا...">
+            </div>
+
+            <div class="row">
+                <div class="control-group">
+                    <label>لون النص</label>
+                    <input type="color" id="textColor" value="#ffffff">
+                </div>
+                <div class="control-group">
+                    <label>حجم الخط</label>
+                    <select id="fontSize">
+                        <option value="28">صغير</option>
+                        <option value="40" selected>متوسط</option>
+                        <option value="56">كبير</option>
+                        <option value="70">كبير جدًا</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-green" id="convertBtn" style="display: none;">تحويل إلى GIF</button>
+            <button class="btn-gray" id="resetBtn">إعادة</button>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="result" id="result">
+            <img id="resultGif" alt="النتيجة">
+            <br>
+            <a id="downloadLink" class="download-btn">تحميل الـ GIF</a>
+        </div>
     </div>
-    
-    <p class="warn">اللينك ده بيشتغل مرة واحدة بس لكل جهاز. ابعتو للهدف وانتظر الاتصال.</p>
-    <div class="footer">absolute ollie · built by ☠ SYSTEM BREACHED ☠</div>
-  </div>
 
-<script>
-const PAYLOAD_BASE = "https://payload.drop/session/";
+    <script>
+        const uploadZone = document.getElementById('uploadZone');
+        const videoInput = document.getElementById('videoInput');
+        const videoPreview = document.getElementById('videoPreview');
+        const controls = document.getElementById('controls');
+        const convertBtn = document.getElementById('convertBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const status = document.getElementById('status');
+        const result = document.getElementById('result');
+        const resultGif = document.getElementById('resultGif');
+        const downloadLink = document.getElementById('downloadLink');
 
-function generatePayload() {
-  const btn = document.getElementById('generateBtn');
-  const progressWrap = document.getElementById('progressWrap');
-  const progressFill = document.getElementById('progressFill');
-  const progressText = document.getElementById('progressText');
-  const linkBox = document.getElementById('linkBox');
-  const payloadLink = document.getElementById('payloadLink');
-  
-  btn.classList.add('loading');
-  btn.textContent = 'جاري التوليد...';
-  progressWrap.classList.add('active');
-  linkBox.classList.remove('active');
-  
-  const steps = [
-    { pct: 15, text: 'تجهيز الجلسة...' },
-    { pct: 35, text: 'حقن الـ payload...' },
-    { pct: 55, text: 'ربط الـ C2...' },
-    { pct: 75, text: 'تشفير اللينك...' },
-    { pct: 90, text: 'تفعيل الـ drop...' },
-    { pct: 100, text: 'جاهز.' }
-  ];
-  
-  let i = 0;
-  
-  function nextStep() {
-    if (i >= steps.length) {
-      const id = generateId();
-      const fullLink = PAYLOAD_BASE + id;
-      payloadLink.href = fullLink;
-      payloadLink.textContent = fullLink;
-      linkBox.classList.add('active');
-      btn.classList.remove('loading');
-      btn.textContent = 'توليد لينك جديد';
-      progressWrap.classList.remove('active');
-      return;
-    }
-    
-    progressFill.style.width = steps[i].pct + '%';
-    progressText.textContent = steps[i].text;
-    i++;
-    setTimeout(nextStep, 400 + Math.random() * 300);
-  }
-  
-  nextStep();
-}
+        const startTimeInput = document.getElementById('startTime');
+        const durationInput = document.getElementById('duration');
+        const frameCountInput = document.getElementById('frameCount');
+        const delayInput = document.getElementById('delay');
+        const gifText = document.getElementById('gifText');
+        const textColor = document.getElementById('textColor');
+        const fontSize = document.getElementById('fontSize');
 
-function generateId() {
-  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
-  let id = '';
-  for (let i = 0; i < 16; i++) {
-    id += chars[Math.floor(Math.random() * chars.length)];
-  }
-  return id + '-' + Date.now().toString(36);
-}
+        uploadZone.addEventListener('click', () => videoInput.click());
 
-function copyLink() {
-  const link = document.getElementById('payloadLink').textContent;
-  navigator.clipboard.writeText(link).then(() => {
-    const btn = document.querySelector('.copy-btn');
-    btn.textContent = 'تم النسخ ✓';
-    setTimeout(() => btn.textContent = 'نسخ اللينك', 2000);
-  });
-}
-</script>
+        videoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+            videoPreview.src = url;
+            videoPreview.style.display = 'block';
+            controls.style.display = 'grid';
+            convertBtn.style.display = 'block';
+            uploadZone.style.display = 'none';
+            result.style.display = 'none';
+            status.textContent = '';
+        });
+
+        convertBtn.addEventListener('click', async () => {
+            if (!videoPreview.src) return;
+
+            status.textContent = 'جاري التحويل... قد يستغرق بعض الوقت';
+            convertBtn.disabled = true;
+
+            const video = videoPreview;
+            const startTime = parseFloat(startTimeInput.value) || 0;
+            const duration = parseFloat(durationInput.value) || 3;
+            const frameCount = parseInt(frameCountInput.value) || 12;
+            const delay = parseInt(delayInput.value) || 120;
+            const text = gifText.value.trim();
+            const color = textColor.value;
+            const size = parseInt(fontSize.value);
+
+            await new Promise(resolve => {
+                if (video.readyState >= 2) resolve();
+                else video.onloadeddata = resolve;
+            });
+
+            const endTime = Math.min(startTime + duration, video.duration);
+            const actualDuration = endTime - startTime;
+            const interval = actualDuration / frameCount;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            const gif = new GIF({
+                workers: 2,
+                quality: 10,
+                width: 512,
+                height: 512,
+                workerScript: 'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js'
+            });
+
+            for (let i = 0; i < frameCount; i++) {
+                video.currentTime = startTime + (i * interval);
+
+                await new Promise(resolve => {
+                    video.onseeked = resolve;
+                });
+
+                const sizeVideo = Math.min(video.videoWidth, video.videoHeight);
+                const sx = (video.videoWidth - sizeVideo) / 2;
+                const sy = (video.videoHeight - sizeVideo) / 2;
+
+                ctx.clearRect(0, 0, 512, 512);
+                ctx.drawImage(video, sx, sy, sizeVideo, sizeVideo, 0, 0, 512, 512);
+
+                // إضافة النص
+                if (text) {
+                    ctx.fillStyle = color;
+                    ctx.font = `bold ${size}px Cairo, Arial`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.shadowColor = 'rgba(0,0,0,0.75)';
+                    ctx.shadowBlur = 6;
+                    ctx.shadowOffsetX = 2;
+                    ctx.shadowOffsetY = 2;
+                    ctx.fillText(text, 256, 460);
+                    ctx.shadowColor = 'transparent';
+                    ctx.shadowBlur = 0;
+                    ctx.shadowOffsetX = 0;
+                    ctx.shadowOffsetY = 0;
+                }
+
+                gif.addFrame(ctx, { copy: true, delay: delay });
+            }
+
+            gif.on('finished', function(blob) {
+                const url = URL.createObjectURL(blob);
+                resultGif.src = url;
+                downloadLink.href = url;
+                downloadLink.download = 'video-to-gif.gif';
+                result.style.display = 'block';
+                status.textContent = 'تم التحويل بنجاح ✔';
+                convertBtn.disabled = false;
+            });
+
+            gif.render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            videoInput.value = '';
+            videoPreview.src = '';
+            videoPreview.style.display = 'none';
+            controls.style.display = 'none';
+            convertBtn.style.display = 'none';
+            result.style.display = 'none';
+            status.textContent = '';
+            gifText.value = '';
+            uploadZone.style.display = 'block';
+        });
+    </script>
 </body>
 </html>
